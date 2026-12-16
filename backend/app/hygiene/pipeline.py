@@ -19,6 +19,7 @@ from ..synthetic_data.ml_anomaly import detect_iteration_anomalies
 from ..synthetic_data.schema_validation import (
     validate_documents,
 )
+from .masterlist import MasterListReference, standardize_documents
 
 
 DATA_COLLECTIONS = (
@@ -39,6 +40,7 @@ class HygieneResult:
     corrections: list[dict[str, Any]]
     findings: list[dict[str, Any]]
     anomaly_report: dict[str, Any]
+    reference_issues: list[dict[str, Any]]
 
 
 def _copy_dataset(dataset: GeneratedDataset) -> GeneratedDataset:
@@ -217,15 +219,29 @@ def _add_review_target(
 def run_cleaning_pipeline(
     source: GeneratedDataset,
     reference_validators: dict[str, Any],
+    masterlist_reference: MasterListReference | None = None,
 ) -> HygieneResult:
     """Apply safe corrections and separate unresolved execution groups for review."""
     working = _copy_dataset(source)
+    standardization_corrections: list[dict[str, Any]] = []
+    standardization_findings: list[dict[str, Any]] = []
+    reference_issues: list[dict[str, Any]] = []
+    if masterlist_reference is not None:
+        (
+            standardization_corrections,
+            standardization_findings,
+        ) = standardize_documents(working, masterlist_reference)
+        reference_issues = copy.deepcopy(masterlist_reference.reference_issues)
+
     initial_report = analyze_dataset(working, reference_validators)
-    corrections = _apply_safe_corrections(working, initial_report["findings"])
+    corrections = standardization_corrections + _apply_safe_corrections(
+        working,
+        initial_report["findings"],
+    )
 
     report = analyze_dataset(working, reference_validators)
     anomaly_report = detect_iteration_anomalies(working)
-    findings = list(report["findings"])
+    findings = standardization_findings + list(report["findings"])
     for candidate in anomaly_report["candidates"]:
         finding = {
             "rule_id": "ml.isolation_forest_candidate",
@@ -391,6 +407,7 @@ def run_cleaning_pipeline(
         corrections=corrections,
         findings=findings,
         anomaly_report=anomaly_report,
+        reference_issues=reference_issues,
     )
 
 
@@ -431,8 +448,17 @@ def persist_hygiene_result(
             for collection in DATA_COLLECTIONS
         },
         "automatic_corrections": result.corrections,
+        "masterlist_reference_issues": result.reference_issues,
         "review_queue_count": len(result.review_queue),
         "automatic_correction_count": len(result.corrections),
+        "semantic_standardization_correction_count": sum(
+            item["action"].endswith("_from_masterlist")
+            for item in result.corrections
+        ),
+        "semantic_standardization_review_count": sum(
+            finding["rule_id"].startswith("semantic.")
+            for finding in result.findings
+        ),
         "finding_count": len(result.findings),
         "ml_anomaly_candidate_count": result.anomaly_report["candidate_count"],
     }
@@ -455,6 +481,15 @@ def persist_hygiene_result(
         "hygiene_database": hygiene_database_name,
         "collection_counts": written_counts,
         "automatic_correction_count": len(result.corrections),
+        "semantic_standardization_correction_count": sum(
+            item["action"].endswith("_from_masterlist")
+            for item in result.corrections
+        ),
+        "semantic_standardization_review_count": sum(
+            finding["rule_id"].startswith("semantic.")
+            for finding in result.findings
+        ),
+        "masterlist_reference_issue_count": len(result.reference_issues),
         "review_queue_count": len(result.review_queue),
         "finding_count": len(result.findings),
         "ml_anomaly_candidate_count": result.anomaly_report["candidate_count"],

@@ -61,6 +61,7 @@ Copy-Item backend\.env.example backend\.env
 | `MONGODB_DATABASE` | Database selected by the application | `amd_ai_data_hygiene` |
 | `MONGODB_SOURCE_DATABASE` | Read-only input database for the hygiene pipeline | `compute_benchmark_dw_synthetic` |
 | `MONGODB_HYGIENE_DATABASE` | Output database for cleaned data and review items | `compute_benchmark_hygiene_synthetic` |
+| `MASTERLIST_PATH` | Local read-only MasterList reference workbook | `sample_data/MasterList_v3.xlsx` |
 | `MONGODB_SERVER_SELECTION_TIMEOUT_MS` | Connection selection timeout in milliseconds | `5000` |
 
 On Windows, ensure the MongoDB Server service is running (for example, in the Services app). The application does not create collections or write data. MongoDB databases and collections are created by MongoDB only when data is first written.
@@ -122,9 +123,11 @@ After the source database contains the four EPWD collections, run:
 .\.venv\Scripts\python.exe -m backend.run_hygiene
 ```
 
-The pipeline reads only `MONGODB_SOURCE_DATABASE` and writes only to the distinct `MONGODB_HYGIENE_DATABASE`. It validates the cleaned documents against the reference schemas and verifies parent/child links and execution aggregates before writing. It applies only low-risk, deterministic corrections: canonical benchmark-name casing, integer parsing for numeric-string `iteration_index` values, and removal of exact duplicate processor records. Dynamic and nested fields are preserved.
+The pipeline reads only `MONGODB_SOURCE_DATABASE` and writes only to the distinct `MONGODB_HYGIENE_DATABASE`. It validates the cleaned documents against the reference schemas and verifies parent/child links and execution aggregates before writing. It applies low-risk, deterministic corrections: canonical benchmark-name casing, integer parsing for numeric-string `iteration_index` values, removal of exact duplicate processor records, and unique exact/alias matches from the MasterList. Reference-driven normalization covers benchmark/category names, SUT type and instance type, cloud provider, CPU family/model/vendor, server OEM/model, and listed BIOS enum fields. It does not fuzzy-match or rewrite unknown values; ambiguous and unmapped values stay unchanged and are routed for review. Dynamic and nested fields are preserved.
 
-Records with unresolved rule findings or ML anomaly candidates are not silently changed: their execution group is placed in `hygiene_review_queue` for human review. Cleaned records are written to the four matching collections; `hygiene_runs` records counts and run metadata. The target collections must be empty before a run; the command refuses to overwrite or append to existing data and never drops collections. If a write is interrupted, inspect the hygiene database before retrying. MongoDB creates the hygiene database on its first successful insert. The pipeline does not use or store synthetic defect ground truth and does not call an LLM; ambiguous corrections remain for human review.
+Before running, place the provided `MasterList_v3.xlsx` at `sample_data\MasterList_v3.xlsx` or set `MASTERLIST_PATH` in `backend\.env`. The workbook is loaded read-only and intentionally is not tracked in the public repository. The parser reports duplicate, conflicting, and invalid instance-type alias rows; conflicting or invalid aliases are not used to auto-correct records.
+
+Records with unresolved rule findings or ML anomaly candidates are not silently changed: their execution group is placed in `hygiene_review_queue` for human review. Cleaned records are written to the four matching collections; `hygiene_runs` records counts and run metadata, including standardization corrections and reference-list issues. The target collections must be empty before a run; the command refuses to overwrite or append to existing data and never drops collections. If a write is interrupted, inspect the hygiene database before retrying. MongoDB creates the hygiene database on its first successful insert. The pipeline does not use or store synthetic defect ground truth and does not call an LLM; ambiguous corrections remain for human review.
 
 ## Run tests
 
