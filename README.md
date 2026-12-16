@@ -135,3 +135,5 @@ py -m pytest
 ```
 
 The health endpoint test does not require MongoDB. Testing `/health/db` against a live server requires MongoDB to be running and configured.
+
+GitHub Actions runs this test suite on pushes to `main` and pull requests targeting `main`. This is a CI check only; it does not deploy the application. No production hosting target or deployment credentials are configured in this repository.
