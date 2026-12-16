@@ -137,3 +137,7 @@ py -m pytest
 The health endpoint test does not require MongoDB. Testing `/health/db` against a live server requires MongoDB to be running and configured.
 
 GitHub Actions runs this test suite on pushes to `main` and pull requests targeting `main`. This is a CI check only; it does not deploy the application. No production hosting target or deployment credentials are configured in this repository.
+
+## Pull request approvals
+
+Changes to `main` require at least one approval, including approval from the code owner listed in `.github/CODEOWNERS`. Stale approvals are dismissed when new commits are pushed. GitHub does not allow an author to approve their own pull request.
