@@ -1,0 +1,776 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "platform_profiles",
+  "description": "Schema for the compute_benchmark_dw.platform_profiles collection",
+  "type": "object",
+  "properties": {
+    "_id": {
+      "type": "object",
+      "properties": { "$oid": { "type": "string" } },
+      "required": ["$oid"]
+    },
+    "benchmark_execution_id": {
+      "type": "object",
+      "properties": { "$oid": { "type": "string" } },
+      "required": ["$oid"]
+    },
+    "migrated": { "type": ["boolean", "null"] },
+    "run": { "type": ["integer", "null"] },
+    "sut_id": { "type": ["string", "null"] },
+    "platform_profile": {
+      "type": "object",
+      "properties": {
+        "platform_profiler_version": { "type": ["string", "null"] },
+        "platform_profiler_timestamp": {},
+        "platform_profiler_is_privileged": { "type": ["boolean", "null"] },
+        "workloadOrSutID": {},
+        "Summary": {
+          "type": "object",
+          "properties": {
+            "Server": {
+              "type": "object",
+              "properties": {
+                "Model": { "type": ["string", "null"] },
+                "SKU": { "type": ["string", "null"] },
+                "Manufacturer": { "type": ["string", "null"] },
+                "Health": { "type": ["string", "null"] },
+                "CPUModel": { "type": ["string", "null"] },
+                "Region": { "type": ["string", "null"] }
+              }
+            },
+            "BIOS": {
+              "type": "object",
+              "properties": {
+                "BIOSVersion": { "type": ["string", "null"] },
+                "BiosVersion": { "type": ["string", "null"] },
+                "FirmwareVersion": { "type": ["string", "null"] },
+                "Microcode": { "type": ["string", "null"] },
+                "BIOSWorkloadProfile": { "type": ["string", "null"] },
+                "AgesaVersion": { "type": ["string", "null"] },
+                "TransparentSME": { "type": ["string", "null"] },
+                "ThermalConfig": { "type": ["string", "null"] },
+                "SR-IOVSupport": { "type": ["string", "null"] },
+                "SMTControl": { "type": ["string", "null"] },
+                "L1StridePrefetcher": { "type": ["string", "null"] },
+                "L1RegionPrefetcher": { "type": ["string", "null"] },
+                "L1StreamHwPrefetcher": { "type": ["string", "null"] },
+                "L2StreamHWprefetcher": { "type": ["string", "null"] },
+                "L2UpDownPrefetcher": { "type": ["string", "null"] },
+                "LocalApicMode": { "type": ["string", "null"] },
+                "CorePerformanceBoost": { "type": ["string", "null"] },
+                "FmaxBoostLimitControl": { "type": ["string", "null"] },
+                "PowerProfile": { "type": ["string", "null"] },
+                "MemoryInterleaving": { "type": ["string", "null"] },
+                "MemoryRefreshRate": { "type": ["string", "null"] },
+                "ProcessorC-States": { "type": ["string", "null"] },
+                "3DV-Cache": { "type": ["string", "null"] },
+                "LastLevelCacheAsNUMANode": { "type": ["string", "null"] },
+                "NumaNodesPerSocket": { "type": ["string", "null"] },
+                "DeterminismSlider": { "type": ["string", "null"] },
+                "DeterminismControl": { "type": ["string", "null"] },
+                "MaxMemoryClockSpeed": { "type": ["string", "null"] },
+                "IOMMUSupport": { "type": ["string", "null"] },
+                "XGMILinkSpeed": { "type": ["string", "null"] },
+                "DataFabricCState": { "type": ["string", "null"] },
+                "InfinityFabricPstate": { "type": ["string", "null"] },
+                "xGMIForceLinkWidth": { "type": ["string", "null"] },
+                "xGMIMaxLinkWidth": { "type": ["string", "null"] },
+                "VirtualizationSupport": { "type": ["string", "null"] },
+                "ACPIAutoConfiguration": { "type": ["string", "null"] },
+                "AES": { "type": ["string", "null"] },
+                "AVX512": { "type": ["string", "null"] },
+                "AlgorithmPerformanceBoostDisable": { "type": ["string", "null"] },
+                "GMIEncryptionControl": { "type": ["string", "null"] },
+                "MONITORandMWAIT": { "type": ["string", "null"] },
+                "PCIELinkSpeed": { "type": ["string", "null"] },
+                "PCIESpeedControl": { "type": ["string", "null"] },
+                "PPT": { "type": ["string", "null"] },
+                "PPTControl": { "type": ["string", "null"] },
+                "SEV-SNPSupport": { "type": ["string", "null"] },
+                "SEVControl": { "type": ["string", "null"] },
+                "SNPMemory": { "type": ["string", "null"] },
+                "SVMMode": { "type": ["string", "null"] },
+                "SecureMemoryEncryption": { "type": ["string", "null"] },
+                "TDP": { "type": ["string", "null"] },
+                "xGMIEncryptionControl": { "type": ["string", "null"] }
+              },
+              "additionalProperties": true
+            },
+            "CPU": {
+              "type": "object",
+              "properties": {
+                "Architecture": { "type": ["string", "null"] },
+                "Socket(s)": { "type": ["string", "integer", "null"] },
+                "CPU(s)": { "type": ["string", "integer", "null"] },
+                "Thread(s)PerCore": { "type": ["string", "integer", "null"] },
+                "Core(s)PerSocket": { "type": ["string", "integer", "null"] },
+                "CPUMaxMHz": { "type": ["string", "number", "null"] },
+                "L3Cache": { "type": ["string", "null"] },
+                "CCDCount": { "type": ["integer", "null"] },
+                "CorePerCCD": { "type": ["integer", "null"] },
+                "L3CacheInstances": { "type": ["integer", "null"] },
+                "Microcode": { "type": ["string", "null"] }
+              }
+            },
+            "OS": {
+              "type": "object",
+              "properties": {
+                "SystemType": { "type": ["string", "null"] },
+                "HypervisorVendor": { "type": ["string", "null"] },
+                "OperatingSystem": { "type": ["string", "null"] },
+                "Kernel": { "type": ["string", "null"] },
+                "NUMAnode(s)": { "type": ["string", "integer", "null"] }
+              }
+            },
+            "Memory": {
+              "type": ["object", "null"],
+              "properties": {
+                "DIMMSize": { "type": ["string", "null"] },
+                "Manufacturer": { "type": ["string", "null"] },
+                "MemoryModuleType": { "type": ["string", "null"] },
+                "OperatingSpeedMhz": { "type": ["string", "number", "null"] },
+                "AllowedSpeedMHz": { "type": ["string", "number", "null"] },
+                "Total": { "type": ["string", "null"] },
+                "MemoryChannels": { "type": ["integer", "null"] },
+                "Channels": {
+                  "type": ["array", "null"],
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "Locator": { "type": ["string", "null"] },
+                      "DIMMCount": { "type": ["integer", "null"] }
+                    }
+                  }
+                },
+                "channels": {
+                  "type": ["array", "null"],
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "Locator": { "type": ["string", "null"] },
+                      "DIMMCount": { "type": ["integer", "null"] }
+                    }
+                  }
+                }
+              }
+            },
+            "Network": {
+              "type": ["array", "null"],
+              "items": {
+                "type": "object",
+                "properties": {
+                  "Name": { "type": ["string", "null"] },
+                  "Product": { "type": ["string", "null"] },
+                  "Speed": { "type": ["string", "null"] },
+                  "LinkDetected": { "type": ["string", "null"] }
+                }
+              }
+            },
+            "Disk": {
+              "type": ["array", "null"],
+              "items": {
+                "type": "object",
+                "properties": {
+                  "Name": { "type": ["string", "null"] },
+                  "Size": { "type": ["string", "null"] }
+                }
+              }
+            },
+            "Tunings": {
+              "type": "object",
+              "properties": {
+                "TransparentHugepage": { "type": ["string", "null"] },
+                "TransparentHugepageDefrag": { "type": ["string", "null"] },
+                "TransparentHugepageSize": { "type": ["string", "null"] },
+                "TransparentKHugepageDefrag": { "type": ["string", "null"] },
+                "HugePagesTotal": { "type": ["string", "integer", "null"] },
+                "HugePagesFree": { "type": ["string", "integer", "null"] },
+                "NumaBalancing": { "type": ["string", "null"] },
+                "VMSwappiness": { "type": ["string", "integer", "null"] },
+                "VMDirtyRatio": { "type": ["string", "integer", "null"] },
+                "VMDirtyBackgroundRatio": { "type": ["string", "integer", "null"] },
+                "VMOvercommitMemory": { "type": ["string", "integer", "null"] },
+                "VMZoneReclaimMode": { "type": ["string", "integer", "null"] },
+                "VMDropCaches": { "type": ["string", "integer", "null"] },
+                "NmiWatchdog": { "type": ["string", "integer", "null"] },
+                "KsmRun": { "type": ["string", "integer", "null"] },
+                "RandomizeVaSpace": { "type": ["string", "integer", "null"] },
+                "SchedulerLatencyNS": { "type": ["string", "integer", "null"] },
+                "SchedulerMinGranularityNS": { "type": ["string", "integer", "null"] },
+                "SchedulerWakeupGranularityNS": { "type": ["string", "integer", "null"] },
+                "SchedulerMigrationCostNS": { "type": ["string", "integer", "null"] },
+                "SchedulerNRMigrate": { "type": ["string", "integer", "null"] },
+                "SchedulerAutoGroupEnabled": { "type": ["string", "integer", "null"] },
+                "SchedulerChildRunsFirst": { "type": ["string", "integer", "null"] },
+                "SchedulerStats": { "type": ["string", "null"] },
+                "SchedulerTunableScaling": { "type": ["string", "null"] },
+                "SchedulerRRTimesliceMS": { "type": ["string", "integer", "null"] },
+                "SchedulerCFSBandwidthSliceUS": { "type": ["string", "integer", "null"] },
+                "SchedulerUtilClampedMax": { "type": ["string", "integer", "null"] },
+                "SchedulerUtilClampedMin": { "type": ["string", "integer", "null"] },
+                "ScheduledRTPeriodUS": { "type": ["string", "integer", "null"] },
+                "ScheduledRTRuntimeUS": { "type": ["string", "integer", "null"] },
+                "NetCoreSomaxconn": { "type": ["string", "integer", "null"] },
+                "FrequencyBoost": { "type": ["string", "null"] },
+                "Governor": {
+                  "type": ["object", "null"],
+                  "additionalProperties": { "type": ["string", "null"] }
+                },
+                "Driver": {
+                  "type": ["object", "null"],
+                  "additionalProperties": { "type": ["string", "null"] }
+                },
+                "TunedProfiles": { "type": ["string", "null"] },
+                "StatInterval": { "type": ["string", "integer", "null"] },
+                "CmdLine": { "type": ["string", "null"] },
+                "GccVersion": { "type": ["string", "null"] },
+                "GLIBC": { "type": ["string", "null"] },
+                "OpenSSL": { "type": ["string", "null"] },
+                "Python": { "type": ["string", "null"] },
+                "Python3": { "type": ["string", "null"] },
+                "python": { "type": ["string", "null"] },
+                "Java": { "type": ["string", "null"] },
+                "Binutils": { "type": ["string", "null"] },
+                "Vulkan": { "type": ["string", "null"] },
+                "Watchdog": { "type": ["string", "null"] },
+                "WatchdogThresh": { "type": ["string", "integer", "null"] },
+                "OpenFiles": { "type": ["string", "integer", "null"] },
+                "CoreFileSize(Blocks)": { "type": ["string", "integer", "null"] },
+                "DataSegSize(Kbytes)": { "type": ["string", "integer", "null"] },
+                "FileSize(Blocks)": { "type": ["string", "integer", "null"] },
+                "MaxLockedMemory(Kbytes)": { "type": ["string", "integer", "null"] },
+                "MaxMemorySize(Kbytes)": { "type": ["string", "integer", "null"] },
+                "VirtualMemory(Kbytes)": { "type": ["string", "integer", "null"] },
+                "StackSize(Kbytes)": { "type": ["string", "integer", "null"] },
+                "CpuTime(Seconds)": { "type": ["string", "integer", "null"] },
+                "compiler": { "type": ["string", "null"] },
+                "compiler-configuration": { "type": ["string", "null"] },
+                "compilerOptions": { "type": ["string", "null"] },
+                "compilerType": { "type": ["string", "null"] },
+                "security": { "type": ["string", "null"] }
+              },
+              "additionalProperties": true
+            },
+            "VMInstances": {
+              "type": ["object", "null"],
+              "properties": {
+                "Count": {}
+              }
+            },
+            "ContainerInstances": {
+              "type": ["object", "null"],
+              "properties": {
+                "Count": {}
+              }
+            },
+            "ContainerOrchestration": {},
+            "Vulnerability": {
+              "type": ["object", "null"],
+              "properties": {
+                "GatherDataSampling": { "type": ["string", "null"] },
+                "ItlbMultihit": { "type": ["string", "null"] },
+                "Itlb multihit": { "type": ["string", "null"] },
+                "L1tf": { "type": ["string", "null"] },
+                "Mds": { "type": ["string", "null"] },
+                "Meltdown": { "type": ["string", "null"] },
+                "MmioStaleData": { "type": ["string", "null"] },
+                "Mmio stale data": { "type": ["string", "null"] },
+                "Retbleed": { "type": ["string", "null"] },
+                "SpecStoreBypass": { "type": ["string", "null"] },
+                "Spec store bypass": { "type": ["string", "null"] },
+                "SpectreV1": { "type": ["string", "null"] },
+                "Spectre v1": { "type": ["string", "null"] },
+                "SpectreV2": { "type": ["string", "null"] },
+                "Spectre v2": { "type": ["string", "null"] },
+                "Srbds": { "type": ["string", "null"] },
+                "TsxAsyncAbort": { "type": ["string", "null"] },
+                "Tsx async abort": { "type": ["string", "null"] }
+              }
+            }
+          }
+        },
+        "Chassis": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "object",
+            "properties": {
+              "ID": { "type": ["string", "null"] },
+              "Manufacturer": { "type": ["string", "null"] },
+              "Model": { "type": ["string", "null"] },
+              "PowerState": { "type": ["string", "null"] },
+              "Health": { "type": ["string", "null"] },
+              "Systems": {
+                "type": ["array", "null"],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ID": { "type": ["string", "null"] },
+                    "Manufacturer": { "type": ["string", "null"] },
+                    "PowerState": { "type": ["string", "null"] },
+                    "Model": { "type": ["string", "null"] },
+                    "Count": { "type": ["integer", "null"] },
+                    "SKU": { "type": ["string", "null"] },
+                    "SystemType": { "type": ["string", "null"] },
+                    "BIOS": {
+                      "type": ["object", "null"],
+                      "properties": {
+                        "BIOSVersion": { "type": ["string", "null"] },
+                        "BIOSDate": { "type": ["string", "null"] },
+                        "FirmwareVersion": { "type": ["string", "null"] },
+                        "Attributes": {
+                          "type": ["object", "null"],
+                          "description": "Free-form map of BIOS attribute key-value pairs; keys vary by platform/vendor",
+                          "additionalProperties": true
+                        }
+                      }
+                    },
+                    "OS": {
+                      "type": ["object", "null"],
+                      "properties": {
+                        "BIOS": {
+                          "type": ["object", "null"],
+                          "properties": {
+                            "BIOSVersion": { "type": ["string", "null"] },
+                            "BIOSDate": { "type": ["string", "null"] },
+                            "BIOSVendor": { "type": ["string", "null"] },
+                            "ProductName": { "type": ["string", "null"] }
+                          }
+                        },
+                        "Uptime": { "type": ["string", "null"] },
+                        "SystemType": { "type": ["string", "null"] },
+                        "HypervisorVendor": { "type": ["string", "null"] },
+                        "StaticHostname": { "type": ["string", "null"] },
+                        "OperatingSystem": { "type": ["string", "null"] },
+                        "Kernel": { "type": ["string", "null"] },
+                        "Architecture": { "type": ["string", "null"] },
+                        "CPU(s)": { "type": ["integer", "string", "null"] },
+                        "On-lineCPU(s)List": { "type": ["string", "null"] },
+                        "Off-lineCPU(s)List": { "type": ["string", "null"] },
+                        "Thread(s)PerCore": { "type": ["integer", "string", "null"] },
+                        "Core(s)PerSocket": { "type": ["integer", "string", "null"] },
+                        "Socket(s)": { "type": ["integer", "string", "null"] },
+                        "Model": { "type": ["string", "null"] },
+                        "ModelCode": { "type": ["string", "null"] },
+                        "NUMAnode(s)": { "type": ["integer", "string", "null"] },
+                        "FrequencyBoost": { "type": ["string", "null"] },
+                        "CPUMHz": { "type": ["number", "string", "null"] },
+                        "CPUMaxMHz": { "type": ["number", "string", "null"] },
+                        "CPUMinMHz": { "type": ["number", "string", "null"] },
+                        "Virtualization": { "type": ["string", "null"] },
+                        "L1dCache": { "type": ["string", "null"] },
+                        "L1iCache": { "type": ["string", "null"] },
+                        "L2Cache": { "type": ["string", "null"] },
+                        "L3Cache": { "type": ["string", "null"] },
+                        "L3CacheInstances": { "type": ["integer", "null"] },
+                        "microcode": { "type": ["string", "null"] },
+                        "CCDCount": { "type": ["integer", "null"] },
+                        "CorePerCCD": { "type": ["integer", "null"] },
+                        "CPUFamily": { "type": ["string", "null"] },
+                        "CodeName": { "type": ["string", "null"] },
+                        "OPN": { "type": ["string", "null"] },
+                        "VendorID": { "type": ["string", "null"] },
+                        "Stepping": { "type": ["string", "null"] },
+                        "Region": { "type": ["string", "null"] },
+                        "SKU": { "type": ["string", "null"] },
+                        "Package": { "type": ["string", "null"] },
+                        "ExternalName": { "type": ["string", "null"] },
+                        "InternalName": { "type": ["string", "null"] },
+                        "ContainerOrchestration": { "type": ["string", "null"] },
+                        "Numa Node": {
+                          "type": ["object", "null"],
+                          "additionalProperties": { "type": ["string", "null"] }
+                        },
+                        "NumaNode": {
+                          "type": ["object", "null"],
+                          "additionalProperties": { "type": ["string", "null"] }
+                        },
+                        "Memory": {
+                          "type": ["object", "null"],
+                          "properties": {
+                            "total": { "type": ["string", "null"] },
+                            "used": { "type": ["string", "null"] },
+                            "free": { "type": ["string", "null"] },
+                            "shared": { "type": ["string", "null"] },
+                            "buff_cache": { "type": ["string", "null"] },
+                            "available": { "type": ["string", "null"] },
+                            "type": { "type": ["string", "null"] }
+                          }
+                        },
+                        "VMs": {
+                          "type": ["object", "null"],
+                          "properties": {
+                            "Count": { "type": ["integer", "null"] },
+                            "Status": {}
+                          }
+                        },
+                        "VMDetails": {
+                          "type": ["object", "null"],
+                          "properties": {
+                            "vm_name": { "type": ["string", "null"] },
+                            "status": { "type": ["string", "null"] },
+                            "vCPU": { "type": ["string", "integer", "null"] },
+                            "Memory": { "type": ["string", "null"] },
+                            "DiskSize": { "type": ["string", "null"] },
+                            "Network": { "type": ["string", "null"] },
+                            "CPUAffinity": { "type": ["string", "null"] }
+                          }
+                        },
+                        "Disk": {
+                          "type": ["array", "null"],
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "Name": { "type": ["string", "null"] },
+                              "name": { "type": ["string", "null"] },
+                              "Size": { "type": ["string", "null"] },
+                              "size": { "type": ["string", "null"] },
+                              "type": { "type": ["string", "null"] },
+                              "mountpoints": {}
+                            }
+                          }
+                        },
+                        "StorageInfo": {
+                          "type": ["array", "null"],
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "Name": { "type": ["string", "null"] },
+                              "Manufacturer": { "type": ["string", "null"] },
+                              "Slot": { "type": ["string", "null"] },
+                              "NumaNode": { "type": ["string", "null"] },
+                              "Numa Node": { "type": ["string", "null"] },
+                              "CPUs": { "type": ["string", "null"] },
+                              "businfo": { "type": ["string", "null"] },
+                              "description": { "type": ["string", "null"] },
+                              "product": { "type": ["string", "null"] }
+                            }
+                          }
+                        },
+                        "Network": {
+                          "type": ["array", "null"],
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "IfName": { "type": ["string", "null"] },
+                              "ifname": { "type": ["string", "null"] },
+                              "IfIndex": { "type": ["integer", "null"] },
+                              "ifindex": { "type": ["integer", "null"] },
+                              "Driver": { "type": ["string", "null"] },
+                              "DriverVersion": { "type": ["string", "null"] },
+                              "FirmwareVersion": { "type": ["string", "null"] },
+                              "MAC-Address": { "type": ["string", "null"] },
+                              "LinkSpeed": { "type": ["string", "null"] },
+                              "Speed": { "type": ["string", "null"] },
+                              "Duplex": { "type": ["string", "null"] },
+                              "Status": { "type": ["string", "null"] },
+                              "Link detected": { "type": ["string", "null"] },
+                              "Affinity (CPU:IRQs)": { "type": ["string", "null"] },
+                              "mtu": { "type": ["integer", "null"] }
+                            }
+                          }
+                        },
+                        "PCI": {
+                          "type": ["array", "null"],
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "Bus": { "type": ["string", "null"] },
+                              "Slot": { "type": ["string", "null"] },
+                              "Class": { "type": ["string", "null"] },
+                              "Description": { "type": ["string", "null"] },
+                              "Device": { "type": ["string", "null"] },
+                              "Manufacturer": { "type": ["string", "null"] },
+                              "NumaNode": { "type": ["string", "integer", "null"] },
+                              "CPU": { "type": ["string", "null"] },
+                              "CPUs": { "type": ["string", "null"] },
+                              "Speed": { "type": ["string", "null"] },
+                              "Width": { "type": ["string", "null"] },
+                              "Status": { "type": ["string", "null"] },
+                              "logicalname": { "type": ["string", "null"] },
+                              "LinkState": {
+                                "type": ["object", "null"],
+                                "properties": {
+                                  "Generation": { "type": ["string", "null"] },
+                                  "Speed": { "type": ["string", "null"] },
+                                  "Width": { "type": ["string", "null"] }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "Tunings": {
+                          "type": ["object", "null"],
+                          "properties": {
+                            "TransparentHugepage": { "type": ["string", "null"] },
+                            "TransparentHugepageDefrag": { "type": ["string", "null"] },
+                            "TransparentHugepageSize": { "type": ["string", "null"] },
+                            "TransparentKHugepageDefrag": { "type": ["string", "null"] },
+                            "HugePagesTotal": { "type": ["string", "integer", "null"] },
+                            "HugePagesFree": { "type": ["string", "integer", "null"] },
+                            "NumaBalancing": { "type": ["string", "null"] },
+                            "VMSwappiness": { "type": ["string", "integer", "null"] },
+                            "VMDirtyRatio": { "type": ["string", "integer", "null"] },
+                            "VMDirtyBackgroundRatio": { "type": ["string", "integer", "null"] },
+                            "VMOvercommitMemory": { "type": ["string", "integer", "null"] },
+                            "VMZoneReclaimMode": { "type": ["string", "integer", "null"] },
+                            "VMDropCaches": { "type": ["string", "integer", "null"] },
+                            "NmiWatchdog": { "type": ["string", "integer", "null"] },
+                            "KsmRun": { "type": ["string", "integer", "null"] },
+                            "RandomizeVaSpace": { "type": ["string", "integer", "null"] },
+                            "SchedulerLatencyNS": { "type": ["string", "integer", "null"] },
+                            "SchedulerMinGranularityNS": { "type": ["string", "integer", "null"] },
+                            "SchedulerWakeupGranularityNS": { "type": ["string", "integer", "null"] },
+                            "SchedulerMigrationCostNS": { "type": ["string", "integer", "null"] },
+                            "SchedulerNRMigrate": { "type": ["string", "integer", "null"] },
+                            "SchedulerAutoGroupEnabled": { "type": ["string", "integer", "null"] },
+                            "SchedulerChildRunsFirst": { "type": ["string", "integer", "null"] },
+                            "SchedulerStats": { "type": ["string", "null"] },
+                            "SchedulerTunableScaling": { "type": ["string", "null"] },
+                            "SchedulerRRTimesliceMS": { "type": ["string", "integer", "null"] },
+                            "SchedulerCFSBandwidthSliceUS": { "type": ["string", "integer", "null"] },
+                            "SchedulerUtilClampedMax": { "type": ["string", "integer", "null"] },
+                            "SchedulerUtilClampedMin": { "type": ["string", "integer", "null"] },
+                            "ScheduledRTPeriodUS": { "type": ["string", "integer", "null"] },
+                            "ScheduledRTRuntimeUS": { "type": ["string", "integer", "null"] },
+                            "NetCoreSomaxconn": { "type": ["string", "integer", "null"] },
+                            "FrequencyBoost": { "type": ["string", "null"] },
+                            "Governor": {
+                              "type": ["object", "null"],
+                              "additionalProperties": { "type": ["string", "null"] }
+                            },
+                            "Driver": {
+                              "type": ["object", "null"],
+                              "additionalProperties": { "type": ["string", "null"] }
+                            },
+                            "TunedProfiles": { "type": ["string", "null"] },
+                            "StatInterval": { "type": ["string", "integer", "null"] },
+                            "CmdLine": { "type": ["string", "null"] },
+                            "GccVersion": { "type": ["string", "null"] },
+                            "GLIBC": { "type": ["string", "null"] },
+                            "OpenSSL": { "type": ["string", "null"] },
+                            "Python": { "type": ["string", "null"] },
+                            "Python3": { "type": ["string", "null"] },
+                            "python": { "type": ["string", "null"] },
+                            "Java": { "type": ["string", "null"] },
+                            "Binutils": { "type": ["string", "null"] },
+                            "Vulkan": { "type": ["string", "null"] },
+                            "Watchdog": { "type": ["string", "null"] },
+                            "WatchdogThresh": { "type": ["string", "integer", "null"] },
+                            "OpenFiles": { "type": ["string", "integer", "null"] },
+                            "CoreFileSize(Blocks)": { "type": ["string", "integer", "null"] },
+                            "DataSegSize(Kbytes)": { "type": ["string", "integer", "null"] },
+                            "FileSize(Blocks)": { "type": ["string", "integer", "null"] },
+                            "MaxLockedMemory(Kbytes)": { "type": ["string", "integer", "null"] },
+                            "MaxMemorySize(Kbytes)": { "type": ["string", "integer", "null"] },
+                            "VirtualMemory(Kbytes)": { "type": ["string", "integer", "null"] },
+                            "StackSize(Kbytes)": { "type": ["string", "integer", "null"] },
+                            "CpuTime(Seconds)": { "type": ["string", "integer", "null"] },
+                            "compiler": { "type": ["string", "null"] },
+                            "compiler-configuration": { "type": ["string", "null"] },
+                            "compilerOptions": { "type": ["string", "null"] },
+                            "compilerType": { "type": ["string", "null"] },
+                            "security": { "type": ["string", "null"] }
+                          },
+                          "additionalProperties": true
+                        },
+                        "Vulnerability": {
+                          "type": ["object", "null"],
+                          "properties": {
+                            "GatherDataSampling": { "type": ["string", "null"] },
+                            "ItlbMultihit": { "type": ["string", "null"] },
+                            "L1tf": { "type": ["string", "null"] },
+                            "Mds": { "type": ["string", "null"] },
+                            "Meltdown": { "type": ["string", "null"] },
+                            "MmioStaleData": { "type": ["string", "null"] },
+                            "Retbleed": { "type": ["string", "null"] },
+                            "SpecStoreBypass": { "type": ["string", "null"] },
+                            "SpectreV1": { "type": ["string", "null"] },
+                            "SpectreV2": { "type": ["string", "null"] },
+                            "Srbds": { "type": ["string", "null"] },
+                            "TsxAsyncAbort": { "type": ["string", "null"] }
+                          }
+                        },
+                        "docker_list": {},
+                        "docker_details": {}
+                      }
+                    },
+                    "Network": {
+                      "type": ["object", "null"],
+                      "properties": {
+                        "NetworkAdapters": {
+                          "type": ["array", "null"],
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "Name": { "type": ["string", "null"] },
+                              "LogicalName": { "type": ["string", "null"] },
+                              "ProductName": { "type": ["string", "null"] },
+                              "PermanentMACAddress": { "type": ["string", "null"] },
+                              "LinkStatus": { "type": ["string", "null"] },
+                              "CurrentLinkSpeed": { "type": ["string", "null"] },
+                              "CurrentLinkSpeedMbps": { "type": ["number", "null"] },
+                              "PhysicalPorts": {
+                                "type": ["array", "null"],
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "MacAddress": { "type": ["string", "null"] },
+                                    "LinkStatus": { "type": ["string", "null"] }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "PCISlots": {
+                          "type": ["array", "null"],
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "ID": { "type": ["string", "null"] },
+                              "Name": { "type": ["string", "null"] },
+                              "Technology": { "type": ["string", "null"] },
+                              "LinkLanes": { "type": ["string", "null"] },
+                              "Status": { "type": ["string", "null"] }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "Processor": {
+                      "type": ["object", "null"],
+                      "properties": {
+                        "Model": { "type": ["string", "null"] },
+                        "Manufacturer": { "type": ["string", "null"] },
+                        "Socket": { "type": ["string", "null"] },
+                        "SerialNumber": { "type": ["string", "null"] },
+                        "ProcessorArchitecture": { "type": ["string", "null"] },
+                        "InstructionSet": { "type": ["string", "null"] },
+                        "MaxSpeedMHz": { "type": ["number", "null"] },
+                        "CurrentClockSpeedMhz": { "type": ["number", "null"] },
+                        "TotalCores": { "type": ["integer", "null"] },
+                        "TotalThreads": { "type": ["integer", "null"] },
+                        "Characteristics": {
+                          "type": ["object", "null"],
+                          "properties": {
+                            "Id": { "type": ["string", "null"] },
+                            "CPUFamily": { "type": ["string", "null"] },
+                            "HyperThreadingCapable": { "type": ["boolean", "null"] },
+                            "HyperThreadingEnabled": { "type": ["boolean", "null"] },
+                            "TurboModeCapable": { "type": ["boolean", "null"] },
+                            "TurboModeEnabled": { "type": ["boolean", "null"] },
+                            "VirtualizationTechnologyCapable": { "type": ["boolean", "null"] },
+                            "VirtualizationTechnologyEnabled": { "type": ["boolean", "null"] }
+                          }
+                        }
+                      }
+                    },
+                    "Memory": {
+                      "type": ["object", "null"],
+                      "properties": {
+                        "Members": {
+                          "type": ["array", "null"],
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "ID": { "type": ["string", "null"] },
+                              "Manufacturer": { "type": ["string", "null"] },
+                              "PartNumber": { "type": ["string", "null"] },
+                              "SerialNumber": { "type": ["string", "null"] },
+                              "MemoryDeviceType": { "type": ["string", "null"] },
+                              "MemoryModuleType": { "type": ["string", "null"] },
+                              "Capacity": { "type": ["string", "number", "null"] },
+                              "DataWidthBits": { "type": ["integer", "null"] },
+                              "BusWidthBits": { "type": ["integer", "null"] },
+                              "OperatingSpeedMhz": { "type": ["number", "null"] },
+                              "AllowedSpeedMHz": { "type": ["number", "null"] },
+                              "RankCount": { "type": ["integer", "null"] },
+                              "Channel": { "type": ["string", "null"] },
+                              "Status": {
+                                "type": ["object", "null"],
+                                "properties": {
+                                  "Health": { "type": ["string", "null"] },
+                                  "State": { "type": ["string", "null"] }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "MemoryList": {
+                          "type": ["array", "null"],
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "BoardCpuNumber": { "type": ["string", "null"] },
+                              "BoardMemoryType": { "type": ["string", "null"] },
+                              "BoardNumberOfSockets": { "type": ["string", "null"] },
+                              "BoardOperationalFrequency": { "type": ["string", "null"] },
+                              "BoardTotalCapacityTiB": { "type": ["string", "number", "null"] },
+                              "BoardTotalMemorySizeTiB": { "type": ["string", "number", "null"] }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "Storage": {
+                      "type": ["array", "null"],
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "ID": { "type": ["string", "null"] },
+                          "Description": { "type": ["string", "null"] },
+                          "Model": { "type": ["string", "null"] },
+                          "Manufacturer": { "type": ["string", "null"] },
+                          "MediaType": { "type": ["string", "null"] },
+                          "DiskType": { "type": ["string", "null"] },
+                          "CapacityBytes": { "type": ["number", "null"] },
+                          "Slot": { "type": ["string", "null"] },
+                          "PartitionTable": { "type": ["string", "null"] },
+                          "Partitions": {},
+                          "logicalname": { "type": ["string", "null"] },
+                          "size": { "type": ["string", "number", "null"] },
+                          "sizeGiB": { "type": ["number", "null"] },
+                          "Storage": {
+                            "type": ["array", "null"],
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "DiskType": { "type": ["string", "null"] },
+                                "Manufacturer": { "type": ["string", "null"] },
+                                "Model": { "type": ["string", "null"] },
+                                "PartitionTable": { "type": ["string", "null"] },
+                                "Slot": { "type": ["string", "null"] },
+                                "logicalname": { "type": ["string", "null"] },
+                                "size": { "type": ["string", "number", "null"] },
+                                "sizeGiB": { "type": ["number", "null"] },
+                                "partitions": {
+                                  "type": ["array", "null"],
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "Number": { "type": ["integer", "null"] },
+                                      "Name": { "type": ["string", "null"] },
+                                      "Start": { "type": ["string", "null"] },
+                                      "End": { "type": ["string", "null"] },
+                                      "Size": { "type": ["string", "null"] },
+                                      "FileSystem": { "type": ["string", "null"] }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": ["_id"]
+}

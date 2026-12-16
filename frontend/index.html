@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>CPU Run Desk</title>
+<meta name="claude:search" content="A demo desk for processor test records. Look up a CPU, upload test results, fix values with a recorded reason, review failed checks and compare runs. All sample data is made up.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<style>
+:root{--bg:#eef1f5;--card:#fff;--ink:#14213d;--mut:#586579;--line:#cfd6e0;--acc:#1d4ed8;--on:#fff;--bad:#b42318;--ok:#067647;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1520;--card:#182132;--ink:#e6ebf4;--mut:#9aa7bd;--line:#2e3a50;--acc:#8ab0ff;--on:#0f1520;--bad:#ff9b91;--ok:#66d19e;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1520;--card:#182132;--ink:#e6ebf4;--mut:#9aa7bd;--line:#2e3a50;--acc:#8ab0ff;--on:#0f1520;--bad:#ff9b91;--ok:#66d19e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'IBM Plex Sans',system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:20px 16px}
+h1{margin:0;font-size:26px}h2{font-size:18px;margin:0 0 8px}
+p{margin:6px 0;color:var(--mut)}
+nav{display:flex;flex-wrap:wrap;gap:4px;border-bottom:2px solid var(--line);margin:16px 0}
+nav button{border:0;background:none;border-radius:0;color:var(--mut)}
+nav button.on{color:var(--ink);box-shadow:0 2px var(--acc);font-weight:700}
+section{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:14px}
+input,select,button,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:5px;padding:7px 10px;max-width:100%}
+button{cursor:pointer}button.go{background:var(--acc);border-color:var(--acc);color:var(--on)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}
+td,th{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.bad{color:var(--bad)}.ok{color:var(--ok)}textarea{width:100%;height:140px}
+</style></head><body><main>
+<h1>CPU Run Desk</h1><p>Every run carries its own processor details. No masterlist. Sample data is made up.</p>
+<nav id="nav"></nav><div id="view"></div>
+</main><script>
+const CORE=['cpu_name','test_type','sockets','cores_per_socket','active_cores','threads_per_core','logical_cpus'];
+const ALIAS={cpu:'cpu_name',processor:'cpu_name',cpuname:'cpu_name',test:'test_type',testtype:'test_type',socketcount:'sockets',corecount:'cores_per_socket',cores:'cores_per_socket',corespersocket:'cores_per_socket',activecores:'active_cores',smtthreads:'threads_per_core',threadspercore:'threads_per_core',logicalcpus:'logical_cpus',threads:'logical_cpus',basemhz:'base_ghz',basefrequencyghz:'base_ghz'};
+const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
+const key=s=>norm(s).toUpperCase();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const run=(id,cpu,type,a,extra={})=>({id,date:'2026-12-0'+id,history:[],fields:{cpu_name:cpu,test_type:type,sockets:1,cores_per_socket:96,active_cores:a,threads_per_core:2,logical_cpus:a*2,...extra}});
+const seed=()=>({alias:{},notes:{},runs:[run(1,'DEMO 9095R','throughput',96,{score:1210}),run(2,'DEMO_9095R','latency',64,{score:88}),run(3,'DEMO-9095R','throughput',96,{score:1198,logical_cpus:128}),run(4,'DEMO 9095','throughput',96,{score:1305})]});
+let db;try{db=JSON.parse(localStorage.getItem('desk'))}catch(e){}
+db=db||seed();
+let tab='Get details',pick='',open=0,q='',pending=null,msg='';
+const save=()=>{try{localStorage.setItem('desk',JSON.stringify(db))}catch(e){msg='Browser storage is full or blocked. Changes last only until you close the page.'}};
+function issues(r){const f=r.fields,o=[];
+ CORE.forEach(k=>{if(f[k]===undefined||f[k]==='')o.push('Missing '+k)});
+ CORE.slice(2).forEach(k=>{if(f[k]!==undefined&&f[k]!==''&&!(Number.isInteger(+f[k])&&+f[k]>0))o.push(k+' must be a positive whole number')});
+ if(o.length)return o;
+ if(+f.active_cores>+f.cores_per_socket)o.push('Active cores exceed cores on the chip');
+ const x=f.sockets*f.active_cores*f.threads_per_core;
+ if(x!=+f.logical_cpus)o.push(`Logical CPUs should be ${x}, reported ${f.logical_cpus}`);
+ const c=db.runs.filter(y=>key(y.fields.cpu_name)==key(f.cpu_name)).map(y=>+y.fields.cores_per_socket);
+ const n=v=>c.filter(z=>z==v).length;
+ if(c.some(v=>n(v)>n(+f.cores_per_socket)))o.push('Cores per socket disagrees with most runs of this CPU');
+ return o}
+const status=r=>issues(r).length?'<b class="bad">Needs review</b>':'<b class="ok">Passed</b>';
+const table=(h,rows)=>`<div class="scroll"><table><tr>${h.map(x=>'<th>'+esc(x)+'</th>').join('')}</tr>${rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</table></div>`;
+const runList=rs=>table(['Run','CPU','Test','Date','Status',''],rs.map(r=>[r.id,esc(r.fields.cpu_name),esc(r.fields.test_type),r.date,status(r),`<button data-open="${r.id}">Open</button>`]));
+const cpus=()=>[...new Map(db.runs.map(r=>[key(r.fields.cpu_name),r.fields.cpu_name]))];
+function detail(){const r=db.runs.find(x=>x.id==open);if(!r)return'';
+ const all=Object.keys(r.fields),hit=all.filter(k=>norm(k).includes(norm(q)));
+ return `<section><h2>Run ${r.id}: ${esc(r.fields.cpu_name)}</h2>${issues(r).map(i=>`<p class="bad">${esc(i)}</p>`).join('')}
+ <div class="row"><input id="q" placeholder="Search columns" value="${esc(q)}"><button data-do="find">Search</button><span>${hit.length} of ${all.length} columns, first 30 shown</span></div>
+ ${table(['Column','Value','Checked'],hit.slice(0,30).map(k=>[esc(k),esc(r.fields[k]),CORE.includes(k)?'Yes':'Unchecked']))}
+ <h2>Alter a value</h2><div class="row"><input id="af" placeholder="Column name" list="cl"><datalist id="cl">${all.slice(0,50).map(k=>`<option value="${esc(k)}">`).join('')}</datalist><input id="av" placeholder="New value"><input id="ar" placeholder="Reason (required)"><input id="aw" placeholder="Your name"><button class="go" data-do="alter">Save change</button></div>
+ ${r.history.length?table(['When','Who','Column','Was','Now','Reason'],r.history.map((h,i)=>[h.when,esc(h.who),esc(h.field),esc(h.from),esc(h.to),esc(h.reason)]))+'<button data-do="undo">Undo last change</button>':'<p>No changes. Original values are intact.</p>'}</section>`}
+const views={
+'Get details'(){if(!cpus().some(c=>c[0]==pick))pick=cpus()[0]?.[0];
+ const rs=db.runs.filter(r=>key(r.fields.cpu_name)==pick),good=rs.filter(r=>!issues(r).length);
+ const vals=k=>[...new Set(good.map(r=>r.fields[k]))].map(esc).join(', ')||'No passed run yet';
+ return `<section><div class="row"><label>Processor <select id="cpu">${cpus().map(([k,n])=>`<option value="${esc(k)}" ${k==pick?'selected':''}>${esc(n)}</option>`).join('')}</select></label></div>
+ ${table(['Detail (from passed runs)','Value'],['cores_per_socket','threads_per_core'].map(k=>[k,vals(k)]))}${runList(rs)}
+ <h2>Non-run details (entered by hand)</h2>${(db.notes[pick]||[]).map(n=>`<p>${esc(n)}</p>`).join('')}
+ <div class="row"><input id="note" placeholder="Launch date: Q1 2027"><button data-do="note">Add detail</button></div></section>${detail()}`},
+'Add new test'(){return `<section><h2>Upload a result file</h2><p>CSV with a header row, or JSON. Column order does not matter.</p>
+ <div class="row"><input type="file" id="file" accept=".csv,.json"><button data-do="sample">Try a 10,000-column sample</button></div></section>${preview()}`},
+'Review queue'(){const rs=db.runs.filter(r=>issues(r).length);return `<section><h2>${rs.length} run(s) need review</h2>${rs.length?runList(rs)+'<p>Open a run to see why and correct it.</p>':'<p>Nothing to review. Upload a test to check it.</p>'}</section>${detail()}`},
+'Compare runs'(){const o=db.runs.map(r=>`<option value="${r.id}">Run ${r.id}: ${esc(r.fields.cpu_name)}</option>`).join('');
+ return `<section><div class="row"><select id="a">${o}</select><select id="b">${o}</select><button class="go" data-do="cmp">Show differences</button></div><div id="out"></div></section>`},
+'Feed to Mango'(){const g=db.runs.filter(r=>!issues(r).length);return `<section><h2>${g.length} of ${db.runs.length} runs are ready</h2><p>Only runs that pass every check are included. Columns beyond the core ones are unchecked. First 40 columns shown.</p><textarea readonly>${esc(JSON.stringify(g.map(r=>Object.fromEntries(Object.entries(r.fields).slice(0,40))),null,1))}</textarea><p><button data-do="reset">Reset demo data</button></p></section>`}};
+function mapRow(raw){const f={},a={...ALIAS,...db.alias};
+ for(const[k,v]of Object.entries(raw)){const n=norm(k),t=a[n]||(CORE.concat('base_ghz','score').find(c=>norm(c)==n))||k;
+  f[t]=(n=='basemhz'&&v!=='')?v/1000:v}
+ return f}
+function preview(){if(!pending)return'';
+ const rows=pending.map(mapRow),f=rows[0],miss=CORE.filter(k=>f[k]===undefined),extra=Object.keys(pending[0]).filter(k=>mapRow({[k]:1})[k]!==undefined);
+ const found=rows.map(x=>issues({fields:x}));
+ return `<section><h2>Check before saving</h2><p>${rows.length} run(s), ${Object.keys(f).length} columns in the first.</p>
+ ${miss.map(m=>`<div class="row"><label>Which column is <b>${m}</b>? <select data-map="${m}"><option value="">Not in this file</option>${extra.slice(0,200).map(k=>`<option>${esc(k)}</option>`).join('')}</select></label></div>`).join('')}
+ ${found.slice(0,20).map((x,i)=>x.length?`<p class="bad">Row ${i+1}: ${esc(x.join('; '))}</p>`:`<p class="ok">Row ${i+1}: core checks passed</p>`).join('')}
+ <div class="row"><button class="go" data-do="add">Save run(s)</button><button data-do="cancel">Cancel</button></div></section>`}
+function draw(){nav.innerHTML=Object.keys(views).map(t=>`<button class="${t==tab?'on':''}" data-tab="${t}">${t}</button>`).join('');view.innerHTML=(msg?`<section role="status">${esc(msg)}</section>`:'')+views[tab]();msg=''}
+const $=id=>document.getElementById(id);
+const nav=$('nav'),view=$('view');
+document.onclick=e=>{const d=e.target.dataset||{},r=db.runs.find(x=>x.id==open);
+ if(e.target.tagName!='BUTTON')return;
+ if(d.tab){tab=d.tab;open=0;q=''}
+ else if(d.open){open=+d.open;q=''}
+ else if(d.do=='find')q=$('q').value;
+ else if(d.do=='alter'){const k=$('af').value.trim(),v=$('av').value.trim(),why=$('ar').value.trim(),who=$('aw').value.trim();
+  if(!(k in r.fields)||!v||!why||!who)msg='Enter an existing column, a new value, a reason and your name.';
+  else{r.history.push({field:k,from:r.fields[k],to:v,reason:why,who,when:new Date().toLocaleString()});r.fields[k]=v;pick=key(r.fields.cpu_name);msg='Change saved';save()}}
+ else if(d.do=='undo'){const h=r.history.pop();r.fields[h.field]=h.from;save()}
+ else if(d.do=='note'){const v=$('note').value.trim();if(v){(db.notes[pick]??=[]).push(v);save()}}
+ else if(d.do=='sample'){const s={Processor:'DEMO 9095R',test:'stress',socket_count:2,core_count:96,active_cores:96,smt_threads:2,threads:384,base_mhz:2400};for(let i=1;i<=9992;i++)s['metric_'+i]=(i*37)%1000;pending=[s]}
+ else if(d.do=='add'){let id=Math.max(0,...db.runs.map(x=>x.id));pending.map(mapRow).forEach(f=>db.runs.push({id:++id,date:new Date().toISOString().slice(0,10),history:[],fields:f}));msg=pending.length+' run(s) saved';pending=null;save()}
+ else if(d.do=='cancel')pending=null;
+ else if(d.do=='reset'){db=seed();pending=null;save();msg='Demo data reset'}
+ else if(d.do=='cmp'){const[a,b]=['a','b'].map(i=>db.runs.find(x=>x.id==$(i).value).fields),diff=[...new Set([...Object.keys(a),...Object.keys(b)])].filter(k=>String(a[k])!==String(b[k]));
+  $('out').innerHTML=`<p>${diff.length} columns differ, first 40 shown.</p>`+table(['Column','First','Second'],diff.slice(0,40).map(k=>[esc(k),esc(a[k]??'absent'),esc(b[k]??'absent')]));return}
+ else return;
+ draw()};
+document.onchange=e=>{const t=e.target;
+ if(t.id=='cpu'){pick=t.value;open=0;draw()}
+ else if(t.dataset.map){if(t.value){db.alias[norm(t.value)]=t.dataset.map;save()}draw()}
+ else if(t.id=='file'&&t.files[0]){const f=t.files[0];f.text().then(s=>{try{let rows=/\.json$/i.test(f.name)?[].concat(JSON.parse(s)):Papa.parse(s,{header:true,skipEmptyLines:true}).data;
+  if(!rows.length||typeof rows[0]!='object')throw 0;pending=rows}catch(x){pending=null;msg='Could not read that file. Use CSV with a header row, or a JSON object or list.'}draw()})}};
+draw();
+</script></body></html>

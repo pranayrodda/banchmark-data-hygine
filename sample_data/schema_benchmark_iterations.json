@@ -1,0 +1,134 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "benchmark_iterations",
+  "description": "Schema for the compute_benchmark_dw.benchmark_iterations collection",
+  "type": "object",
+  "properties": {
+    "_id": {
+      "type": "object",
+      "properties": { "$oid": { "type": "string" } },
+      "required": ["$oid"]
+    },
+    "_migration_info": {
+      "type": ["object", "null"],
+      "properties": {
+        "status": { "type": ["string", "null"] },
+        "mapped_fields": {
+          "type": ["array", "null"],
+          "items": { "type": "string" }
+        },
+        "unmapped_fields": {
+          "type": ["array", "null"],
+          "items": { "type": "string" }
+        },
+        "missing_expected_fields": {
+          "type": ["array", "null"],
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "benchmark_execution_id": {
+      "type": "object",
+      "properties": { "$oid": { "type": "string" } },
+      "required": ["$oid"]
+    },
+    "access_level": { "type": ["integer", "null"] },
+    "custom_tags": {
+      "type": ["array", "null"],
+      "items": { "type": "string" }
+    },
+    "data_entitlement_tag": { "type": ["string", "null"] },
+    "director_group_id": {
+      "type": ["object", "null"],
+      "properties": { "$oid": { "type": "string" } }
+    },
+    "execution_uuid": { "type": ["string", "null"] },
+    "history": {
+      "type": ["array", "null"],
+      "items": {}
+    },
+    "instance_agg": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "properties": {
+          "metric_name": { "type": ["string", "null"] },
+          "sum": { "type": ["number", "null"] },
+          "average": { "type": ["number", "null"] },
+          "median": { "type": ["number", "null"] }
+        }
+      }
+    },
+    "instance_data": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "properties": {
+          "instance_index": { "type": ["integer", "null"] },
+          "instance_name": { "type": ["string", "null"] },
+          "metrics_info": {
+            "type": ["object", "null"],
+            "description": "Per-benchmark metric values; keys are metric names, values are numbers or string dashes",
+            "properties": {
+              "real": { "type": ["number", "string", "null"] },
+              "sys": { "type": ["number", "string", "null"] },
+              "user": { "type": ["number", "string", "null"] },
+              "fps": { "type": ["number", "string", "null"] },
+              "fph": { "type": ["number", "string", "null"] },
+              "avg_elapsed_time(secs)": { "type": ["number", "string", "null"] },
+              "nopm": { "type": ["number", "string", "null"] },
+              "tpm": { "type": ["number", "string", "null"] },
+              "hpl": { "type": ["number", "string", "null"] },
+              "base": { "type": ["number", "string", "null"] },
+              "peak": { "type": ["number", "string", "null"] },
+              "opt_per_sec": { "type": ["number", "string", "null"] },
+              "req_per_sec": { "type": ["number", "string", "null"] },
+              "get(req/sec)": { "type": ["number", "string", "null"] },
+              "set(req/sec)": { "type": ["number", "string", "null"] },
+              "throughput(ops/sec)": { "type": ["number", "string", "null"] },
+              "throughput(tokens/second)": { "type": ["number", "string", "null"] },
+              "token__latency(ms/tokens)": { "type": ["number", "string", "null"] },
+              "ttft(ms)": { "type": ["number", "string", "null"] },
+              "tpot(ms)": { "type": ["number", "string", "null"] },
+              "transfer_per_sec": { "type": ["number", "string", "null"] },
+              "time_elapsed": { "type": ["number", "string", "null"] },
+              "pricing_time(secs)": { "type": ["number", "string", "null"] },
+              "power_size": { "type": ["number", "string", "null"] },
+              "through_put_size": { "type": ["number", "string", "null"] },
+              "qph_h_size": { "type": ["number", "string", "null"] },
+              "vsamples": { "type": ["number", "string", "null"] },
+              "insert__avg__latency": { "type": ["number", "string", "null"] },
+              "read__avg__latency": { "type": ["number", "string", "null"] },
+              "scan__avg__latency": { "type": ["number", "string", "null"] },
+              "update__avg__latency": { "type": ["number", "string", "null"] },
+              "critical-j_ops": { "type": ["number", "string", "null"] },
+              "max-j_ops": { "type": ["number", "string", "null"] }
+            },
+            "additionalProperties": { "type": ["number", "string", "null"] }
+          }
+        }
+      }
+    },
+    "is_valid": {
+      "type": ["object", "null"],
+      "properties": {
+        "value": { "type": ["boolean", "null"] }
+      }
+    },
+    "iteration_index": { "type": ["integer", "null"] },
+    "iteration_uuid": { "type": ["string", "null"] },
+    "migrated": { "type": ["boolean", "null"] },
+    "run_index": { "type": ["integer", "null"] },
+    "sut_id": { "type": ["string", "null"] },
+    "vp_group_id": {
+      "type": ["object", "null"],
+      "properties": { "$oid": { "type": "string" } }
+    },
+    "workload_profiler_url": { "type": ["string", "null"] },
+    "uperf": {
+      "type": ["string", "null"],
+      "description": "Optional S3 URL for the uperf result artifact. Only written when the engine payload includes it. Supports uperf artifact tracking without a schema migration on existing rows."
+    }
+  },
+  "required": ["_id"]
+}

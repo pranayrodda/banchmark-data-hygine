@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+pymongo
+python-dotenv
+jsonschema
+scikit-learn>=1.7,<2
+pytest
+httpx2

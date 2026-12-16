@@ -1,0 +1,476 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "benchmark_executions",
+  "description": "Schema for the compute_benchmark_dw.benchmark_executions collection",
+  "type": "object",
+  "definitions": {
+    "mongoDate": {
+      "type": "object",
+      "properties": {
+        "$date": {
+          "oneOf": [
+            { "type": "string", "format": "date-time" },
+            { "type": "object", "properties": { "$numberLong": { "type": "string" } } }
+          ]
+        }
+      }
+    },
+    "mongoOid": {
+      "type": "object",
+      "properties": { "$oid": { "type": "string" } },
+      "required": ["$oid"]
+    },
+    "cvStats": {
+      "type": "object",
+      "description": "CV statistics for a single metric at a given aggregation level",
+      "properties": {
+        "cv_percent_average": { "type": ["number", "null"] },
+        "cv_percent_median":  { "type": ["number", "null"] },
+        "cv_percent_sum":     { "type": ["number", "null"] }
+      }
+    },
+    "metricAgg": {
+      "type": "object",
+      "properties": {
+        "metric_name": { "type": "string" },
+        "average":     { "type": ["number", "null"] },
+        "median":      { "type": ["number", "null"] },
+        "sum":         { "type": ["number", "null"] },
+        "cv": {
+          "type": ["object", "null"],
+          "properties": {
+            "cv_percent_average": { "type": ["number", "null"] },
+            "cv_percent_median":  { "type": ["number", "null"] },
+            "cv_percent_sum":     { "type": ["number", "null"] }
+          }
+        }
+      }
+    },
+    "cvInfoMetricMap": {
+      "type": "object",
+      "description": "Map of metric-name keys to cv_percent stats; keys vary by benchmark",
+      "additionalProperties": { "$ref": "#/definitions/cvStats" }
+    },
+    "cvInfoEntry": {
+      "type": "object",
+      "description": "One level entry inside cv_info array",
+      "properties": {
+        "level": { "type": "string", "enum": ["instance","iteration","run","execution","multi_sut_agg"] }
+      },
+      "additionalProperties": { "$ref": "#/definitions/cvStats" }
+    }
+  },
+  "properties": {
+    "_id": { "$ref": "#/definitions/mongoOid" },
+    "_migration_info": {
+      "type": ["object", "null"],
+      "properties": {
+        "status":         { "type": ["string", "null"] },
+        "schema_version": { "type": ["string", "null"] }
+      }
+    },
+    "acl": {
+      "type": ["object", "null"],
+      "properties": {
+        "max_access_level": { "type": ["integer", "null"] },
+        "is_global":        { "type": ["boolean", "null"] },
+        "access_levels": {
+          "type": ["array", "null"],
+          "items": { "type": "integer" }
+        },
+        "vp_group_ids": {
+          "type": ["array", "null"],
+          "items": { "$ref": "#/definitions/mongoOid" }
+        },
+        "director_group_ids": {
+          "type": ["array", "null"],
+          "items": { "$ref": "#/definitions/mongoOid" }
+        }
+      }
+    },
+    "benchmark_category": { "type": ["string", "null"] },
+    "benchmark_name":     { "type": ["string", "null"] },
+    "benchmark_versions": { "type": ["integer", "number", "null"] },
+    "catalog_id": {
+      "type": ["object", "null"],
+      "properties": { "$oid": { "type": "string" } }
+    },
+    "catalog_name":  { "type": ["string", "null"] },
+    "created_by":    { "type": ["string", "null"] },
+    "created_on":    { "$ref": "#/definitions/mongoDate" },
+    "custom_tags": {
+      "type": ["array", "null"],
+      "items": { "type": "string" }
+    },
+    "cv_info": {
+      "type": ["array", "null"],
+      "description": "Array of CV info objects, one per aggregation level; each has a 'level' key plus dynamic metric-name keys",
+      "items": { "$ref": "#/definitions/cvInfoEntry" }
+    },
+    "cv_percent": { "type": ["number", "null"] },
+    "data_source":       { "type": ["string", "null"] },
+    "deployment_type":   { "type": ["string", "null"] },
+    "director_group_id": {
+      "type": ["object", "null"],
+      "properties": { "$oid": { "type": "string" } }
+    },
+    "end_time":    { "$ref": "#/definitions/mongoDate" },
+    "environment": { "type": ["string", "null"] },
+    "etl_migration": {},
+    "execution_agg": {
+      "type": ["array", "null"],
+      "items": { "$ref": "#/definitions/metricAgg" }
+    },
+    "execution_uuid":  { "type": ["string", "null"] },
+    "finished_on":     { "$ref": "#/definitions/mongoDate" },
+    "group_id":        { "type": ["string", "null"] },
+    "group_name":      { "type": ["string", "null"] },
+    "host_platform_profiler_id":  {},
+    "host_platform_profiler_url": { "type": ["string", "null"] },
+    "is_lts_mode":     { "type": ["boolean", "null"] },
+    "is_move_to_athena": { "type": ["boolean", "null"] },
+    "migrated":        { "type": ["boolean", "null"] },
+    "migration_execution_metadata": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "properties": {
+          "level": { "type": ["string", "null"] },
+          "items": {
+            "type": ["array", "null"],
+            "items": {
+              "type": "object",
+              "properties": {
+                "index":         { "type": ["integer", "null"] },
+                "instance_index":{ "type": ["integer", "null"] },
+                "run_index":     { "type": ["integer", "null"] },
+                "original_id":   { "type": ["string", "null"] },
+                "instance_id": {
+                  "type": ["object", "null"],
+                  "properties": { "$oid": { "type": "string" } }
+                },
+                "logs_info":     { "type": ["string", "null"] },
+                "jenkins_log_link": { "type": ["string", "null"] },
+                "result_folder": { "type": ["string", "null"] }
+              }
+            }
+          }
+        }
+      }
+    },
+    "multi_sut_agg": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "properties": {
+          "iteration_index": { "type": ["integer", "null"] },
+          "metrics": {
+            "type": ["array", "null"],
+            "items": { "$ref": "#/definitions/metricAgg" }
+          }
+        }
+      }
+    },
+    "no_of_sut": { "type": ["integer", "null"] },
+    "postflight_results": {
+      "type": ["object", "null"],
+      "properties": {
+        "postflight_check_status":  { "type": ["string", "null"] },
+        "postflight_migration_only":{ "type": ["boolean", "null"] },
+        "postflight_is_valid":      { "type": ["boolean", "null"] },
+        "postflight_recovered_at":  { "$ref": "#/definitions/mongoDate" },
+        "postflight_started_at":    { "$ref": "#/definitions/mongoDate" },
+        "postflight_finished_at":   { "$ref": "#/definitions/mongoDate" },
+        "postflight_checks": {
+          "type": ["object", "null"],
+          "properties": {
+            "platform_summary":    { "type": ["boolean", "null"] },
+            "workload_profiler_url":{ "type": ["boolean", "null"] },
+            "run_configs":         { "type": ["boolean", "null"] },
+            "logs_info":           { "type": ["boolean", "null"] },
+            "cv_percent":          { "type": ["boolean", "null"] },
+            "failed_checks": {
+              "type": ["array", "null"],
+              "items": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "result_info": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "properties": {
+          "sut_id":   { "type": ["string", "null"] },
+          "sut_name": { "type": ["string", "null"] },
+          "source_artifact_location": { "type": ["string", "null"] },
+          "logs_info": { "type": ["string", "null"] },
+          "host_platform_profiler_id":  {},
+          "host_platform_profiler_url": { "type": ["string", "null"] },
+          "runs": {
+            "type": ["array", "null"],
+            "items": {
+              "type": "object",
+              "properties": {
+                "run_index":  { "type": ["integer", "null"] },
+                "run_name":   { "type": ["string", "null"] },
+                "platform_profiler_id": {
+                  "type": ["object", "null"],
+                  "properties": { "$oid": { "type": "string" } }
+                },
+                "platform_profiler_url": { "type": ["string", "null"] },
+                "iterations": {
+                  "type": ["array", "null"],
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "iteration_index": { "type": ["integer", "null"] },
+                      "iteration_id": {
+                        "type": ["object", "null"],
+                        "properties": { "$oid": { "type": "string" } }
+                      }
+                    }
+                  }
+                },
+                "iteration_agg": {
+                  "type": ["array", "null"],
+                  "items": { "$ref": "#/definitions/metricAgg" }
+                },
+                "cv": {
+                  "type": ["object", "null"],
+                  "description": "Map of metric-name to cv stats at run level",
+                  "additionalProperties": { "$ref": "#/definitions/cvStats" }
+                }
+              }
+            }
+          },
+          "run_agg": {
+            "type": ["array", "null"],
+            "items": { "$ref": "#/definitions/metricAgg" }
+          },
+          "cv": {
+            "type": ["object", "null"],
+            "description": "Map of metric-name to cv stats at sut level",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "cv_percent_average": { "type": ["number", "null"] },
+                "cv_percent_median":  { "type": ["number", "null"] }
+              }
+            }
+          }
+        }
+      }
+    },
+    "result_type":  { "type": ["string", "null"] },
+    "run_category": { "type": ["string", "null"] },
+    "run_configs": {
+      "type": ["object", "null"],
+      "properties": {
+        "eco_system":             { "type": ["string", "null"] },
+        "benchmark_version":      { "type": ["string", "null"] },
+        "client_version":         { "type": ["string", "null"] },
+        "server_commandline":     { "type": ["string", "null"] },
+        "client_commandline":     { "type": ["string", "null"] },
+        "phoronix_test_suite_version": { "type": ["string", "null"] },
+        "user":                   { "type": ["string", "null"] },
+        "compiler_configuration": { "type": ["string", "null"] },
+        "identifier":             { "type": ["string", "null"] },
+        "arguments":              { "type": ["string", "null"] },
+        "description":            { "type": ["string", "null"] },
+        "proportion":             { "type": ["string", "null"] },
+        "compiler_type":          { "type": ["string", "null"] },
+        "compiler":               { "type": ["string", "null"] },
+        "compilerversion":        { "type": ["string", "null"] },
+        "compiler_options":       { "type": ["string", "null"] },
+        "install_foot_note":      { "type": ["string", "null"] },
+        "avg_test_duration_in_sec": { "type": ["number", "null"] },
+        "run_type":               { "type": ["string", "null"] },
+        "runtype":                { "type": ["string", "null"] },
+        "nodes":                  { "type": ["integer", "null"] },
+        "no_of_iterations":       { "type": ["integer", "null"] },
+        "number_of_runs":         { "type": ["integer", "null"] },
+        "threads":                { "type": ["string", "integer", "null"] },
+        "threads_per_workload_instance": { "type": ["integer", "null"] },
+        "cores":                  { "type": ["string", "integer", "null"] },
+        "coresperjob":            { "type": ["integer", "null"] },
+        "numanode":               { "type": ["string", "null"] },
+        "numberofjobs":           { "type": ["string", "integer", "null"] },
+        "numberofjobsperiteration": { "type": ["integer", "null"] },
+        "num_job_s":              { "type": ["string", "integer", "null"] },
+        "numjobs":                { "type": ["string", "integer", "null"] },
+        "workload_instances":     { "type": ["integer", "null"] },
+        "is_multi_instance_run":  { "type": ["boolean", "null"] },
+        "multi_instance_run_config_type": { "type": ["string", "null"] },
+        "mode":                   { "type": ["string", "null"] },
+        "type":                   { "type": ["string", "null"] },
+        "workload":               { "type": ["string", "null"] },
+        "workload type":          { "type": ["string", "null"] },
+        "dataset":                { "type": ["string", "null"] },
+        "datasize":               { "type": ["string", "null"] },
+        "size":                   { "type": ["string", "number", "null"] },
+        "scalefactor":            { "type": ["string", "number", "null"] },
+        "batch_size":             { "type": ["string", "integer", "null"] },
+        "kbsize":                 { "type": ["string", "integer", "null"] },
+        "block_size":             { "type": ["string", "null"] },
+        "block__size":            { "type": ["string", "null"] },
+        "iodepth":                { "type": ["string", "integer", "null"] },
+        "ioengine":               { "type": ["string", "null"] },
+        "iothreads":              { "type": ["string", "integer", "null"] },
+        "direct":                 { "type": ["string", "integer", "null"] },
+        "disk_name":              { "type": ["string", "null"] },
+        "disk__name":             { "type": ["string", "null"] },
+        "file_system":            { "type": ["string", "null"] },
+        "duration":               { "type": ["string", "number", "null"] },
+        "runtime":                { "type": ["string", "number", "null"] },
+        "runtime(secs)":          { "type": ["number", "null"] },
+        "ramp_time":              { "type": ["string", "number", "null"] },
+        "ramp_time(secs)":        { "type": ["number", "null"] },
+        "timeout":                { "type": ["string", "integer", "null"] },
+        "total_run_time":         { "type": ["string", "null"] },
+        "connections":            { "type": ["string", "integer", "null"] },
+        "clients":                { "type": ["string", "integer", "null"] },
+        "vusers":                 { "type": ["string", "integer", "null"] },
+        "pipelinerequests":       { "type": ["string", "integer", "null"] },
+        "numberofrequests":       { "type": ["string", "integer", "null"] },
+        "latency":                { "type": ["string", "null"] },
+        "priority":               { "type": ["string", "null"] },
+        "check":                  { "type": ["string", "null"] },
+        "dop":                    { "type": ["string", "integer", "null"] },
+        "framework":              { "type": ["string", "null"] },
+        "frameworkversion":       { "type": ["string", "null"] },
+        "library":                { "type": ["string", "null"] },
+        "libraryversion":         { "type": ["string", "null"] },
+        "jdk_version":            { "type": ["string", "null"] },
+        "jvm":                    { "type": ["string", "null"] },
+        "jvm_vendor":             { "type": ["string", "null"] },
+        "javahome":               { "type": ["string", "null"] },
+        "java":                   { "type": ["string", "null"] },
+        "database_version":       { "type": ["string", "null"] },
+        "databaseversion":        { "type": ["string", "null"] },
+        "sql_version":            { "type": ["string", "null"] },
+        "sql_version_description":{ "type": ["string", "null"] },
+        "sqlversion":             { "type": ["string", "null"] },
+        "sqlversion description":  { "type": ["string", "null"] },
+        "sqlserver memory":       { "type": ["string", "null"] },
+        "sql _startup _command":  { "type": ["string", "null"] },
+        "trace_flags":            { "type": ["string", "null"] },
+        "cluster":                { "type": ["string", "null"] },
+        "node_name":              { "type": ["string", "null"] },
+        "job_id":                 { "type": ["string", "null"] },
+        "test_suite":             { "type": ["string", "null"] },
+        "test_suite_version":     { "type": ["string", "null"] },
+        "tests":                  { "type": ["string", "null"] },
+        "benchmarks":             { "type": ["string", "null"] },
+        "components":             { "type": ["string", "null"] },
+        "composite score":        { "type": ["string", "null"] },
+        "reportable":             { "type": ["string", "null"] },
+        "auto_basepeak":          { "type": ["string", "null"] },
+        "auto_cpu_perf":          { "type": ["string", "null"] },
+        "auto_thp":               { "type": ["string", "null"] },
+        "set_up_tear_down_in_each_test": { "type": ["string", "null"] },
+        "tuning":                 { "type": ["string", "null"] },
+        "core_affinity":          { "type": ["string", "null"] },
+        "customcoreaffinity":     { "type": ["string", "null"] },
+        "customecoreforjobs":     { "type": ["string", "null"] },
+        "turbostat_on":           { "type": ["string", "null"] },
+        "script":                 { "type": ["string", "null"] },
+        "ansible_setup":          { "type": ["string", "null"] },
+        "server_setup":           { "type": ["string", "null"] },
+        "inputfile":              { "type": ["string", "null"] },
+        "inputcodec":             { "type": ["string", "null"] },
+        "outputcodec":            { "type": ["string", "null"] },
+        "outputformat":           { "type": ["string", "null"] },
+        "numberofframes":         { "type": ["string", "integer", "null"] },
+        "additonalffmpegparameters": { "type": ["string", "null"] },
+        "os _name":               { "type": ["string", "null"] },
+        "os _version":            { "type": ["string", "null"] },
+        "memory _layout":         { "type": ["string", "null"] },
+        "memory _speed _mhz":     { "type": ["string", "null"] },
+        "cpu _stepping":          { "type": ["string", "null"] },
+        "scheduled_at":           { "type": ["string", "null"] },
+        "other_info_from_source": {
+          "type": ["object", "null"],
+          "properties": {
+            "title":               { "type": ["string", "null"] },
+            "articletitle":        { "type": ["string", "null"] },
+            "article_url":         { "type": ["string", "null"] },
+            "article_uid":         { "type": ["string", "null"] },
+            "data_uid":            { "type": ["string", "null"] },
+            "benchmark_assets": {
+              "type": ["array", "null"],
+              "items": { "type": "string" }
+            },
+            "description":         { "type": ["string", "null"] },
+            "summary":             { "type": ["string", "null"] },
+            "published":           { "type": ["string", "null"] },
+            "published_date":      { "type": ["string", "null"] },
+            "updated":             { "type": ["string", "null"] },
+            "source_url":          { "type": ["string", "null"] },
+            "license":             { "type": ["string", "null"] },
+            "test_sponsor":        { "type": ["string", "null"] },
+            "tested_by":           { "type": ["string", "null"] },
+            "hardware_availability":{ "type": ["string", "null"] },
+            "os_availability":     { "type": ["string", "null"] },
+            "sw_availability":     { "type": ["string", "null"] },
+            "jvm_availability":    { "type": ["string", "null"] },
+            "enclosure":           { "type": ["string", "null"] },
+            "cfg_report":          { "type": ["string", "null"] },
+            "csv_report":          { "type": ["string", "null"] },
+            "html_report":         { "type": ["string", "null"] },
+            "pdf_report":          { "type": ["string", "null"] },
+            "ps_report":           { "type": ["string", "null"] },
+            "txt_report":          { "type": ["string", "null"] }
+          }
+        },
+        "roar_info": {
+          "type": ["object", "null"],
+          "properties": {
+            "auto_batch_tag":  { "type": ["string", "null"] },
+            "roar_record_ids": {
+              "type": ["array", "null"],
+              "items": { "type": "string" }
+            }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "schedule_details": {
+      "type": ["object", "null"],
+      "properties": {
+        "date":              { "$ref": "#/definitions/mongoDate" },
+        "time":              { "$ref": "#/definitions/mongoDate" },
+        "no_of_runs":        { "type": ["integer", "null"] },
+        "iteration_per_run": { "type": ["integer", "null"] }
+      }
+    },
+    "start_time":  { "$ref": "#/definitions/mongoDate" },
+    "started_on":  { "$ref": "#/definitions/mongoDate" },
+    "status":      { "type": ["string", "null"] },
+    "sut_instance_metadata": {
+      "type": ["object", "null"],
+      "properties": {
+        "geo_location":    { "type": ["string", "null"] },
+        "cloud_provider":  { "type": ["string", "null"] },
+        "instance_type":   { "type": ["string", "null"] },
+        "sut_type":        { "type": ["string", "null"] },
+        "cluster":         { "type": ["string", "null"] },
+        "node_name":       { "type": ["string", "null"] }
+      }
+    },
+    "test_name":   { "type": ["string", "null"] },
+    "tester":      { "type": ["string", "null"] },
+    "updated_at":  { "$ref": "#/definitions/mongoDate" },
+    "updated_by":  { "type": ["string", "null"] },
+    "updated_on":  { "$ref": "#/definitions/mongoDate" },
+    "version_number": { "type": ["integer", "number", "null"] },
+    "vp_group_id": {
+      "type": ["object", "null"],
+      "properties": { "$oid": { "type": "string" } }
+    },
+    "workflow_type": { "type": ["string", "null"] }
+  },
+  "required": ["_id"]
+}
