@@ -81,24 +81,35 @@ def _cell_value(
     return "" if value is None or value.text is None else value.text
 
 
-def read_processor_catalog_fields(path: Path) -> list[DictionaryField]:
-    """Read the processor_catalog field rows from the supplied XLSX dictionary."""
+def read_worksheet_rows(path: Path, sheet_name: str) -> list[list[str]]:
+    """Read worksheet values from an XLSX file without changing the source workbook."""
     with zipfile.ZipFile(path) as archive:
         shared_strings = _shared_strings(archive)
         worksheet = ElementTree.fromstring(
-            archive.read(_sheet_path(archive, "processor_catalog"))
+            archive.read(_sheet_path(archive, sheet_name))
         )
 
-    fields: list[DictionaryField] = []
+    rows: list[list[str]] = []
     for row in worksheet.findall(
         f".//{{{_MAIN_NS}}}sheetData/{{{_MAIN_NS}}}row"
     ):
-        values = [""] * 5
+        cells: dict[int, str] = {}
         for cell in row.findall(f"{{{_MAIN_NS}}}c"):
             index = _column_index(cell.attrib["r"])
-            if index < len(values):
-                values[index] = _cell_value(cell, shared_strings).strip()
+            cells[index] = _cell_value(cell, shared_strings).strip()
+        if cells:
+            values = [""] * (max(cells) + 1)
+            for index, value in cells.items():
+                values[index] = value
+            rows.append(values)
+    return rows
 
+
+def read_processor_catalog_fields(path: Path) -> list[DictionaryField]:
+    """Read the processor_catalog field rows from the supplied XLSX dictionary."""
+    fields: list[DictionaryField] = []
+    for values in read_worksheet_rows(path, "processor_catalog"):
+        values = (values + [""] * 5)[:5]
         field_path, data_type, required, description, samples = values
         if not field_path or field_path.startswith("---") or field_path == "Field / Path":
             continue

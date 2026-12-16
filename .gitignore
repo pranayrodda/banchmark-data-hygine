@@ -1,5 +1,6 @@
 .env
 **/.env
+sample_data/MasterList_v3.xlsx
 .venv/
 venv/
 __pycache__/
